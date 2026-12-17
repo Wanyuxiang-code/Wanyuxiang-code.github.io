@@ -3,7 +3,7 @@ name_en: "Yuxiang Wan"
 name_cn: "万煜翔"
 title: "Undergraduate @ ZJUI"
 affiliation: "Zhejiang University - UIUC Institute"
-last_updated: "2026-11-02"
+last_updated: "2026-12-18"
 cv_url: "files/CV_Yuxiang.pdf"
 phd_notice: "I am seeking Ph.D. opportunities starting in Fall 2027."
 contact_emails:
@@ -32,8 +32,13 @@ social:
 about: |
   I'm a senior year undergraduate in Computer Engineering, currently pursuing a dual degree from University of Illinois Urbana-Champaign and Zhejiang University.
 
+research_overview: >-
+  My research connects efficient ML systems and agentic robotics.
+  Faster inference enables robots to respond in real time and learn from interactions at scale.
+  In turn, the physical constraints and time-sensitive decisions of embodied agents shape how we design inference algorithms and systems.
+
 research_interests:
-  - title: "Efficient LLM inference and reasoning"
-    description: "decoding acceleration and adaptive allocation of inference-time compute."
-  - title: "LLM-powered embodied agents"
-    description: "grounding language-model reasoning and planning through physical interaction and feedback."
+  - title: "Efficient ML Systems for Agents"
+    description: "Co-designing LLM inference algorithms and serving systems for efficient multi-step reasoning and action."
+  - title: "Agentic Robotics"
+    description: "Enabling robots to plan, act safely, and recover from failures in long-horizon tasks under tight latency and physical constraints."

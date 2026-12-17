@@ -95,9 +95,10 @@
           <p class="phd-notice">{{ site.data.profile.phd_notice }}</p>
           <div class="about-highlight" aria-labelledby="research-interests-title">
             <h3 id="research-interests-title">Research Interests</h3>
+            <p>{{ site.data.profile.research_overview | escape }}</p>
             <ul>
               {% for interest in site.data.profile.research_interests %}
-              <li><strong>{{ interest.title }}:</strong> {{ interest.description }}</li>
+              <li><strong>{{ interest.title }}</strong><br>{{ interest.description }}</li>
               {% endfor %}
             </ul>
           </div>
@@ -156,9 +157,12 @@
           {% for pub in site.data.publications %}
           <div class="pub">
             {% if pub.image %}
-            <div class="pub-left">
-              <img class="intro-img" src="{{ pub.image }}" alt="{{ pub.title | escape }}" loading="lazy">
-            </div>
+            <a class="pub-left" href="{{ pub.image }}" target="_blank" rel="noopener"
+               aria-label="View full-size figure for {{ pub.title | escape }} (opens in a new tab)">
+              <img class="intro-img" src="{{ pub.image }}" alt="{{ pub.image_alt | default: pub.title | escape }}"
+                   {% if pub.image_width and pub.image_height %}width="{{ pub.image_width }}" height="{{ pub.image_height }}"{% endif %}
+                   loading="lazy">
+            </a>
             {% endif %}
             <div class="pub-right">
               <h3 class="title">{{ pub.title }}</h3>
@@ -169,7 +173,11 @@
               <div class="pub-note">{{ pub.note }}</div>
               {% endif %}
               <div class="publish">
+                {% if pub.venue == "Preprint" %}
                 <span class="publisher">{{ pub.venue }}, {{ pub.year }}</span>
+                {% else %}
+                <strong class="conference">{{ pub.venue }} {{ pub.year }}</strong>
+                {% endif %}
               </div>
               {% if pub.links %}
               <div class="tags">

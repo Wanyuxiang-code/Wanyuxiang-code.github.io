@@ -1,7 +1,27 @@
+- title: "From Position Risks to Block Survival: Faster Generation for Diffusion Language Models"
+  authors: "Siwei Chen*, <strong>Yuxiang Wan*</strong>, Yifan Yu, Fan Lai"
+  note: "* Equal contribution"
+  venue: "ICLR"
+  year: "2027"
+  image: "images/BRISK-DLM.png"
+  image_width: 2172
+  image_height: 724
+  image_alt: "BRISK-DLM training and decoding with a prefix-conditioned corrector"
+  links:
+    - name: "arXiv"
+      url: "https://arxiv.org/abs/2609.33390"
+    - name: "PDF"
+      url: "https://arxiv.org/pdf/2609.33390"
+  description: "BRISK-DLM combines risk–reward-weighted proposal training and prefix-conditioned correction to improve block survival and diffusion language model throughput."
+
 - title: "RoboWild: Can Frontier Models Generalize to Robot Use in the Wild?"
   authors: "XLANG Lab"
   venue: "Preprint"
   year: "2026"
+  image: "images/RoboWild.jpg"
+  image_width: 2268
+  image_height: 1115
+  image_alt: "RoboWild scenes, robot tasks, agent workflow and model success rates"
   links:
     - name: "Project page"
       url: "https://robowild.xlang.ai/"
@@ -12,26 +32,16 @@
   description: >
     RoboWild measures how well frontier vision-language models can use robots to carry out instructions
     across environments and robot bodies. Its 341 tasks span 38 simulated scenes and four robot embodiments,
-    testing navigation, manipulation, and physical tool use. The strongest model achieved 13.28% overall
+    testing navigation, manipulation, and physical tool use. The strongest model achieved 18.62% overall
     success. Analysis of failed attempts revealed persistent difficulties with grasping, coordinating two
     arms, and using tools.
-
-- title: "From Position Risks to Block Survival: Faster Generation for Diffusion Language Models"
-  authors: "Siwei Chen*, <strong>Yuxiang Wan*</strong>, Yifan Yu, Fan Lai"
-  note: "* Equal contribution"
-  venue: "Preprint"
-  year: "2026"
-  links:
-    - name: "arXiv"
-      url: "https://arxiv.org/abs/2609.33390"
-    - name: "PDF"
-      url: "https://arxiv.org/pdf/2609.33390"
-  description: "BRISK-DLM combines risk–reward-weighted proposal training and prefix-conditioned correction to improve block survival and diffusion language model throughput."
 
 - title: "Can Inherent Graph Structure Enhance In-Context Learning?"
   authors: "Yifei Sun, Siyuan Gong, <strong>Yuxiang Wan</strong>, Zaoshi Wang, Haoyang Zhong, Chunping Wang, Lei Chen, Yang Yang"
   venue: "Preprint"
   year: "2025"
   image: "images/ContextG.png"
+  image_width: 1375
+  image_height: 377
   description: "ContextG models relationships among demonstrations and the query through a learnable graph, PageRank-based selection, and node/path/subgraph structural encoding."
 # ContextG's internal manuscript is not a public download; add an approved public URL when available.

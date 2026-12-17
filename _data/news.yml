@@ -1,4 +1,11 @@
 # Latest research and awards first. Use a year when the exact month is unconfirmed.
+- date: "Dec 2026"
+  text: >
+    Our work on accelerating diffusion language models,
+    <a href="https://arxiv.org/abs/2609.33390" target="_blank" rel="noopener">BRISK-DLM</a>,
+    has been accepted to <strong class="conference">ICLR 2027</strong>! 🎉
+    <span class="closing">Hope to see you in San Francisco!</span>
+
 - date: "Nov 2026"
   text: >
     Honored to have contributed to <a href="https://robowild.xlang.ai/" target="_blank" rel="noopener">RoboWild</a>!
@@ -11,6 +18,7 @@
     for the third consecutive year (2024–2026).
 
 - date: "Sep 2026"
+  archived: true
   text: >
     <a href="https://arxiv.org/abs/2609.33390" target="_blank" rel="noopener">BRISK-DLM</a>
     speeds up diffusion language models by helping more tokens pass verification in each parallel decoding step.
