@@ -1,10 +1,11 @@
 - title: "From Position Risks to Block Survival: Faster Generation for Diffusion Language Models"
   authors: "Siwei Chen*, <strong>Yuxiang Wan*</strong>, Yifan Yu, Fan Lai"
   note: "* Equal contribution"
+  affiliation: "University of Illinois Urbana-Champaign · Advised by Prof. Fan Lai"
   venue: "ICLR"
   year: "2027"
   image: "images/BRISK-DLM.png"
-  thumb: "images/web/BRISK-DLM-800.webp"
+  thumb: "images/web/BRISK-DLM-1400.webp"
   image_width: 2172
   image_height: 724
   image_alt: "BRISK-DLM training and decoding with a prefix-conditioned corrector"
@@ -13,14 +14,21 @@
       url: "https://arxiv.org/abs/2609.33390"
     - name: "PDF"
       url: "https://arxiv.org/pdf/2609.33390"
-  description: "BRISK-DLM combines risk–reward-weighted proposal training and prefix-conditioned correction to improve block survival and diffusion language model throughput."
+  description: >
+    Block-parallel diffusion language models commit tokens left-to-right only up to the first rejection, so early
+    errors void downstream proposals. BRISK-DLM pairs risk–reward-weighted proposal training with a fused,
+    prefix-conditioned corrector under exact verification to preserve output quality. At 32B, it raises
+    geometric-mean throughput by <strong>29.8%</strong> over I-DLM across 18 serving settings and reaches up to
+    <strong>3.76×</strong> same-scale autoregressive Qwen3 throughput at low concurrency, while exposing a
+    load-dependent crossover at high concurrency.
 
 - title: "RoboWild: Can Frontier Models Generalize to Robot Use in the Wild?"
   authors: "XLANG Lab"
+  affiliation: "The University of Hong Kong · Advised by Prof. Tao Yu"
   venue: "Preprint"
   year: "2026"
   image: "images/RoboWild.jpg"
-  thumb: "images/web/RoboWild-800.webp"
+  thumb: "images/web/RoboWild-1400.webp"
   image_width: 2268
   image_height: 1115
   image_alt: "RoboWild scenes, robot tasks, agent workflow and model success rates"
@@ -32,19 +40,26 @@
     - name: "Code"
       url: "https://github.com/xlang-ai/RoboWild"
   description: >
-    RoboWild measures how well frontier vision-language models can use robots to carry out instructions
-    across environments and robot bodies. Its 341 tasks span 38 simulated scenes and four robot embodiments,
-    testing navigation, manipulation, and physical tool use. The strongest model achieved 18.62% overall
-    success. Analysis of failed attempts revealed persistent difficulties with grasping, coordinating two
-    arms, and using tools.
+    A simulation benchmark testing whether frontier vision-language models can act as general-purpose robot-use
+    agents across <strong>341 tasks</strong>, <strong>38 densely furnished scenes</strong>, and <strong>four robot
+    embodiments</strong> using executable state-and-history evaluators. Across seven frontier models, overall
+    success peaks at <strong>18.62%</strong>, exposing recurring failures in grasping, bimanual manipulation,
+    tool use, and physical safety—while heavy reasoning runs spend over <strong>95%</strong> of task time
+    waiting on model inference.
 
 - title: "Can Inherent Graph Structure Enhance In-Context Learning?"
   authors: "Yifei Sun, Siyuan Gong, <strong>Yuxiang Wan</strong>, Zaoshi Wang, Haoyang Zhong, Chunping Wang, Lei Chen, Yang Yang"
+  affiliation: "AI-Net Lab, Zhejiang University · Advised by Prof. Yang Yang"
   venue: "Preprint"
   year: "2025"
   image: "images/ContextG.png"
-  thumb: "images/web/ContextG-800.webp"
+  thumb: "images/web/ContextG-1375.webp"
   image_width: 1375
   image_height: 377
-  description: "ContextG models relationships among demonstrations and the query through a learnable graph, PageRank-based selection, and node/path/subgraph structural encoding."
+  image_alt: "ContextG learnable demonstration graph and hierarchical structural encoding"
+  description: >
+    Investigates whether modeling inherent graph structure among in-context demonstrations and the query improves
+    frozen language models beyond standard retrieval. ContextG combines a learnable demonstration graph,
+    PageRank selection, and hierarchical node, path, and subgraph encodings, improving mean accuracy by
+    <strong>2.74 percentage points</strong> over the strongest baseline across four datasets and two language models.
 # ContextG's internal manuscript is not a public download; add an approved public URL when available.

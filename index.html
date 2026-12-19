@@ -19,9 +19,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Source+Sans+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
   
-  <!-- Font Awesome -->
+  <!-- Font Awesome (6.7.2 includes fa-google-scholar) -->
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
   <!-- Above-the-fold images: start downloading before the stylesheet is parsed -->
   <link rel="preload" as="image" type="image/webp" href="images/web/hero-1920.webp" media="(min-width: 901px)">
@@ -46,12 +46,11 @@
         <ul class="nav-links">
           <li><a href="#about" class="nav-link">About</a></li>
           <li><a href="#news" class="nav-link">News</a></li>
-          <li><a href="#publications" class="nav-link">Research Work</a></li>
-          <li><a href="#experience" class="nav-link">Experience</a></li>
+          <li><a href="#research" class="nav-link">Research</a></li>
+          <li><a href="#education" class="nav-link">Education</a></li>
           <li><a href="#teaching" class="nav-link">Teaching</a></li>
           <li><a href="#awards" class="nav-link">Awards</a></li>
           <li><a href="#projects" class="nav-link">Projects</a></li>
-          <li><a href="#education" class="nav-link">Education</a></li>
           <li><a href="#life" class="nav-link">Life</a></li>
         </ul>
       </nav>
@@ -65,7 +64,9 @@
     </div>
     <div class="hero-content">
       <div class="profile-card">
-        <div class="profile-avatar" id="profileAvatar" title="Click to enlarge">
+        <div class="profile-avatar" id="profileAvatar" role="button" tabindex="0" title="Click to enlarge"
+             data-lightbox="{{ site.data.profile.avatar_large | default: site.data.profile.avatar }}"
+             data-lightbox-alt="{{ site.data.profile.name_en }}">
           <img src="{{ site.data.profile.avatar }}" alt="{{ site.data.profile.name_en }}" width="150" height="150" fetchpriority="high" decoding="async">
         </div>
         <div class="profile-info">
@@ -83,6 +84,10 @@
               <i class="{{ link.icon }}" aria-hidden="true"></i>
             </a>
             {% endfor %}
+            <a href="{{ site.data.profile.cv_url }}" target="_blank" rel="noopener" class="hero-cv-link" title="Curriculum Vitae" aria-label="Curriculum Vitae">
+              <i class="fas fa-file-lines" aria-hidden="true"></i>
+              <span>CV</span>
+            </a>
           </div>
         </div>
       </div>
@@ -104,18 +109,23 @@
           <p class="phd-notice">{{ site.data.profile.phd_notice }}</p>
           <div class="about-highlight" aria-labelledby="research-interests-title">
             <h3 id="research-interests-title">Research Interests</h3>
-            <p>{{ site.data.profile.research_overview | escape }}</p>
-            <ul>
+            <p class="research-overview">{{ site.data.profile.research_overview }}</p>
+            <div class="interest-grid">
               {% for interest in site.data.profile.research_interests %}
-              <li><strong>{{ interest.title }}</strong><br>{{ interest.description }}</li>
+              <div class="interest-card">
+                <h4 class="interest-title">{{ interest.title }}</h4>
+                <p class="interest-desc">{{ interest.description }}</p>
+              </div>
               {% endfor %}
-            </ul>
+            </div>
           </div>
           <div class="about-resources">
             <a href="{{ site.data.profile.cv_url }}" class="btn btn-primary" download>
               <i class="fas fa-file-arrow-down" aria-hidden="true"></i> Download CV
             </a>
-            <a href="files/UIUC_Transcript.pdf" target="_blank" rel="noopener">UIUC Transcript</a>
+            <a href="files/UIUC_Transcript.pdf" target="_blank" rel="noopener" class="resource-link">
+              <i class="fas fa-file-pdf" aria-hidden="true"></i> UIUC Transcript
+            </a>
           </div>
         </div>
       </div>
@@ -154,52 +164,63 @@
       </div>
     </section>
 
-    <!-- 3. Publications Section -->
-    <section class="section" id="publications">
+    <!-- 3. Research Section (Unified Research Work & Projects) -->
+    <section class="section" id="research">
       <div class="container">
         <h2 class="section-title">
           <span class="title-icon">✦</span>
-          Research Work
+          Research
         </h2>
         {% if site.data.publications.size > 0 %}
         <div class="pub-list">
           {% for pub in site.data.publications %}
-          <div class="pub">
-            {% if pub.image %}
-            <a class="pub-left" href="{{ pub.image }}" target="_blank" rel="noopener"
-               aria-label="View full-size figure for {{ pub.title | escape }} (opens in a new tab)">
-              <img class="intro-img" src="{{ pub.thumb | default: pub.image }}" alt="{{ pub.image_alt | default: pub.title | escape }}"
-                   {% if pub.image_width and pub.image_height %}width="{{ pub.image_width }}" height="{{ pub.image_height }}"{% endif %}
-                   loading="lazy" decoding="async">
-            </a>
-            {% endif %}
-            <div class="pub-right">
-              <h3 class="title">{{ pub.title }}</h3>
+          <article class="pub">
+            <div class="pub-body">
+              <div class="pub-header">
+                <h3 class="title">{{ pub.title }}</h3>
+                <div class="publish">
+                  {% if pub.venue == "Preprint" %}
+                  <span class="publisher">{{ pub.venue }}, {{ pub.year }}</span>
+                  {% else %}
+                  <strong class="conference">{{ pub.venue }} {{ pub.year }}</strong>
+                  {% endif %}
+                </div>
+              </div>
               {% if pub.authors %}
-              <div class="authors">{{ pub.authors }}</div>
-              {% endif %}
-              {% if pub.note %}
-              <div class="pub-note">{{ pub.note }}</div>
-              {% endif %}
-              <div class="publish">
-                {% if pub.venue == "Preprint" %}
-                <span class="publisher">{{ pub.venue }}, {{ pub.year }}</span>
-                {% else %}
-                <strong class="conference">{{ pub.venue }} {{ pub.year }}</strong>
-                {% endif %}
+              <div class="authors">
+                {{ pub.authors }}{% if pub.note %} <span class="pub-note">({{ pub.note }})</span>{% endif %}
               </div>
-              {% if pub.links %}
-              <div class="tags">
-                {% for link in pub.links %}
-                <a class="tag" href="{{ link.url }}" target="_blank" rel="noopener">{{ link.name }}</a>
-                {% endfor %}
-              </div>
+              {% endif %}
+              {% if pub.affiliation %}
+              <div class="pub-affiliation">{{ pub.affiliation }}</div>
               {% endif %}
               {% if pub.description %}
               <p class="pub-description">{{ pub.description }}</p>
               {% endif %}
+              {% if pub.links %}
+              <div class="tags">
+                {% for link in pub.links %}
+                <a class="tag" href="{{ link.url }}" target="_blank" rel="noopener">
+                  {% if link.name == "Code" %}<i class="fab fa-github" aria-hidden="true"></i>{% elsif link.name == "PDF" or link.name == "Paper" %}<i class="fas fa-file-pdf" aria-hidden="true"></i>{% elsif link.name == "Project page" %}<i class="fas fa-globe" aria-hidden="true"></i>{% else %}<i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>{% endif %}
+                  {{ link.name }}
+                </a>
+                {% endfor %}
+              </div>
+              {% endif %}
             </div>
-          </div>
+            {% if pub.image %}
+            <a class="pub-figure" href="{{ pub.image }}" target="_blank" rel="noopener"
+               data-lightbox="{{ pub.image }}"
+               data-lightbox-alt="{{ pub.image_alt | default: pub.title | escape }}"
+               data-lightbox-paper="true"
+               aria-label="Enlarge figure for {{ pub.title | escape }}">
+              <img class="intro-img" src="{{ pub.thumb | default: pub.image }}" alt="{{ pub.image_alt | default: pub.title | escape }}"
+                   {% if pub.image_width and pub.image_height %}width="{{ pub.image_width }}" height="{{ pub.image_height }}"{% endif %}
+                   loading="lazy" decoding="async">
+              <span class="figure-zoom-hint" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i> Enlarge</span>
+            </a>
+            {% endif %}
+          </article>
           {% endfor %}
         </div>
         {% else %}
@@ -214,25 +235,29 @@
       </div>
     </section>
 
-    <!-- 4. Research Experience -->
-    <section class="section section-alt" id="experience">
+    <!-- 4. Education Section -->
+    <section class="section section-alt" id="education">
       <div class="container">
         <h2 class="section-title">
           <span class="title-icon">✦</span>
-          Research Experience
+          Education
         </h2>
         <div class="timeline">
-          {% for exp in site.data.experience %}
-          <article class="timeline-entry research-entry">
+          {% for edu in site.data.education %}
+          <article class="timeline-entry education-entry">
             <div class="timeline-marker"></div>
             <div class="timeline-meta">
-              <span class="timeline-date">{{ exp.date }}</span>
+              <span class="timeline-date">{{ edu.date }}</span>
+              {% if edu.logo %}
+              <div class="timeline-logo">
+                <img src="{{ edu.logo }}" alt="{{ edu.school }} logo" width="52" height="52" loading="lazy" decoding="async">
+              </div>
+              {% endif %}
             </div>
             <div class="timeline-content">
-              <h3>{{ exp.project }} <span class="research-topic">{{ exp.topic }}</span></h3>
-              <p class="timeline-organization">{{ exp.organization }}</p>
-              <p class="timeline-role">{{ exp.role }}</p>
-              <p class="timeline-desc">{{ exp.description }}</p>
+              <h3>{{ edu.school }}</h3>
+              <p class="timeline-role">{{ edu.degree }}</p>
+              <p class="timeline-desc">{{ edu.description }}</p>
             </div>
           </article>
           {% endfor %}
@@ -241,7 +266,7 @@
     </section>
 
     <!-- 5. Teaching Experience -->
-    <section class="section section-alt" id="teaching">
+    <section class="section" id="teaching">
       <div class="container">
         <h2 class="section-title">
           <span class="title-icon">✦</span>
@@ -260,7 +285,7 @@
     </section>
 
     <!-- 6. Awards Section -->
-    <section class="section" id="awards">
+    <section class="section section-alt" id="awards">
       <div class="container">
         <h2 class="section-title">
           <span class="title-icon">✦</span>
@@ -284,7 +309,7 @@
     </section>
 
     <!-- 7. Projects Section -->
-    <section class="section section-alt" id="projects">
+    <section class="section" id="projects">
       <div class="container">
         <h2 class="section-title">
           <span class="title-icon">✦</span>
@@ -316,37 +341,7 @@
       </div>
     </section>
 
-    <!-- 8. Education Section -->
-    <section class="section" id="education">
-      <div class="container">
-        <h2 class="section-title">
-          <span class="title-icon">✦</span>
-          Education
-        </h2>
-        <div class="timeline">
-          {% for edu in site.data.education %}
-          <article class="timeline-entry">
-            <div class="timeline-marker"></div>
-            <div class="timeline-meta">
-              <span class="timeline-date">{{ edu.date }}</span>
-              {% if edu.logo %}
-              <div class="timeline-logo">
-                <img src="{{ edu.logo }}" alt="{{ edu.school }}" loading="lazy" decoding="async">
-              </div>
-              {% endif %}
-            </div>
-            <div class="timeline-content">
-              <h3>{{ edu.school }}</h3>
-              <p class="timeline-role">{{ edu.degree }}</p>
-              <p class="timeline-desc">{{ edu.description }}</p>
-            </div>
-          </article>
-          {% endfor %}
-        </div>
-      </div>
-    </section>
-
-    <!-- 9. Life Section -->
+    <!-- 8. Life Section -->
     <section class="section section-alt" id="life">
       <div class="container">
         <h2 class="section-title">
@@ -368,7 +363,11 @@
               {% if item.images.size > 0 %}
               <div class="life-card-images">
                 {% for img in item.images %}
-                <img src="{{ img }}" alt="{{ item.title }}" width="480" height="320" loading="lazy" decoding="async">
+                <img src="{{ img }}" alt="{{ item.title }}"
+                     data-lightbox="{{ img | replace: '-480.webp', '-1200.webp' }}"
+                     data-lightbox-alt="{{ item.title }}"
+                     role="button" tabindex="0"
+                     loading="lazy" decoding="async">
                 {% endfor %}
               </div>
               {% endif %}
@@ -379,7 +378,7 @@
       </div>
     </section>
 
-    <!-- 10. Notepage Section -->
+    <!-- 9. Notepage Section -->
     <section class="section" id="notepage">
       <div class="container">
         <h2 class="section-title">
@@ -392,7 +391,7 @@
               <i class="fas fa-feather-alt"></i>
             </div>
             <h3>{{ site.data.profile.name_en | split: ' ' | first }}'s Learning Notes</h3>
-            <p>Welcome to explore my notebook page, which documents my harvest during learning and restores some valuable resources.</p>
+            <p>A public collection of 100+ structured course and reading notes covering computer systems, machine learning, and mathematics.</p>
             <a href="https://yuxiangnote.netlify.app" target="_blank" rel="noopener" class="btn btn-primary">
               <i class="fas fa-external-link-alt"></i>
               Visit Notepage
@@ -439,12 +438,12 @@
   </a>
 
   <!-- Image Lightbox Modal -->
-  <div class="lightbox-overlay" id="lightboxOverlay">
+  <div class="lightbox-overlay" id="lightboxOverlay" aria-hidden="true">
     <button class="lightbox-close" id="lightboxClose" aria-label="Close">
       <i class="fas fa-times"></i>
     </button>
     <div class="lightbox-content">
-      <img src="data:," data-src="{{ site.data.profile.avatar_large | default: site.data.profile.avatar }}" alt="{{ site.data.profile.name_en }}" id="lightboxImage">
+      <img src="data:," alt="" id="lightboxImage">
     </div>
   </div>
 

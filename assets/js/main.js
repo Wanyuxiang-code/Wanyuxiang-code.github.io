@@ -17,9 +17,10 @@
   const sections = document.querySelectorAll('.section[id]');
   
   // Lightbox elements
-  const profileAvatar = document.getElementById('profileAvatar');
+  const lightboxTriggers = document.querySelectorAll('[data-lightbox]');
   const lightboxOverlay = document.getElementById('lightboxOverlay');
   const lightboxClose = document.getElementById('lightboxClose');
+  const lightboxImage = document.getElementById('lightboxImage');
 
   // ============================================================
   // Header Scroll Effect
@@ -132,14 +133,15 @@
   // ============================================================
   // Image Lightbox
   // ============================================================
-  function openLightbox() {
-    const lightboxImage = document.getElementById('lightboxImage');
-    if (lightboxImage && lightboxImage.dataset.src) {
-      lightboxImage.src = lightboxImage.dataset.src;
-      delete lightboxImage.dataset.src;
+  function openLightbox(src, alt, isPaper) {
+    if (lightboxImage && src) {
+      lightboxImage.src = src;
+      lightboxImage.alt = alt || '';
+      lightboxImage.classList.toggle('lightbox-paper', Boolean(isPaper));
     }
     if (lightboxOverlay) {
       lightboxOverlay.classList.add('active');
+      lightboxOverlay.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
     }
   }
@@ -147,6 +149,7 @@
   function closeLightbox() {
     if (lightboxOverlay) {
       lightboxOverlay.classList.remove('active');
+      lightboxOverlay.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
     }
   }
@@ -220,10 +223,28 @@
       }
     });
 
-    // Lightbox event listeners
-    if (profileAvatar) {
-      profileAvatar.addEventListener('click', openLightbox);
-    }
+    // Lightbox event listeners (avatar, research figures, life photos)
+    lightboxTriggers.forEach(trigger => {
+      const launch = function(e) {
+        if (e.type === 'click' && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) {
+          return;
+        }
+        e.preventDefault();
+        openLightbox(
+          trigger.dataset.lightbox,
+          trigger.dataset.lightboxAlt || trigger.getAttribute('alt') || '',
+          trigger.dataset.lightboxPaper === 'true'
+        );
+      };
+      trigger.addEventListener('click', launch);
+      if (trigger.tagName !== 'A' && trigger.tagName !== 'BUTTON') {
+        trigger.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            launch(e);
+          }
+        });
+      }
+    });
     if (lightboxClose) {
       lightboxClose.addEventListener('click', closeLightbox);
     }

@@ -1,8 +1,8 @@
 # 个人信息 - 修改这里的内容会自动更新网站
 name_en: "Yuxiang Wan"
 name_cn: "万煜翔"
-title: "Undergrad at ZJU-UIUC"
-affiliation: "ZJU - UIUC Institute"
+title: "Senior Undergraduate in Computer Engineering"
+affiliation: "UIUC and Zhejiang University"
 last_updated: "2026-12-19"
 cv_url: "files/CV_Yuxiang.pdf"
 phd_notice: "I am seeking Ph.D. opportunities starting in Fall 2027."
@@ -22,6 +22,9 @@ hero_research:
 
 # 社交链接
 social:
+  - name: "Google Scholar"
+    url: "https://scholar.google.com/citations?user=rG_wEGEAAAAJ"
+    icon: "fab fa-google-scholar"
   - name: "GitHub"
     url: "https://github.com/Wanyuxiang-code"
     icon: "fab fa-github"
@@ -31,21 +34,18 @@ social:
   - name: "Email"
     url: "mailto:ywan18@illinois.edu"
     icon: "fas fa-envelope"
-  - name: "Notepage"
-    url: "https://yuxiangnote.netlify.app"
-    icon: "fas fa-book"
 
 # 关于我 - 支持 HTML 标签
 about: |
-  I'm a senior year undergraduate in Computer Engineering, currently pursuing a dual degree from University of Illinois Urbana-Champaign and Zhejiang University.
+  I am a senior undergraduate in Computer Engineering pursuing dual bachelor's degrees at the University of Illinois Urbana-Champaign (UIUC) and Zhejiang University (ZJU).
 
 research_overview: >-
-  My research connects efficient ML systems and agentic robotics.
-  Faster inference enables robots to respond in real time and learn from interactions at scale.
-  In turn, the physical constraints and time-sensitive decisions of embodied agents shape how we design inference algorithms and systems.
+  As language models become real-world agents, <strong>inference latency</strong> and
+  <strong>physical reliability</strong> collide as one coupled bottleneck: faster serving unlocks
+  real-time action and scaled interaction, while physical constraints shape how inference allocates compute.
 
 research_interests:
   - title: "Efficient ML Systems for Agents"
-    description: "Co-designing LLM inference algorithms and serving systems for efficient multi-step reasoning and action."
+    description: "Co-designing <strong>load-adaptive inference algorithms</strong> and <strong>serving systems</strong> that adapt compute and scheduling as workloads and hardware shift."
   - title: "Agentic Robotics"
-    description: "Enabling robots to plan, act safely, and recover from failures in long-horizon tasks under tight latency and physical constraints, measured in scalable, verifiable interactive environments."
+    description: "Building <strong>scalable, verifiable interactive environments</strong> and <strong>execution-based evaluation</strong> so embodied agents can plan, act safely, and recover from failures."

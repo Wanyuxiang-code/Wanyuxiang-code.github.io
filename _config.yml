@@ -4,7 +4,7 @@
 
 # Site Settings
 title: "Yuxiang Wan | 万煜翔"
-description: "Yuxiang Wan is a senior undergraduate at ZJUI interested in efficient ML systems for agents and agentic robotics. Seeking Ph.D. opportunities starting in Fall 2027."
+description: "Yuxiang Wan is a senior undergraduate in Computer Engineering at UIUC and Zhejiang University researching efficient ML systems for agents and agentic robotics. Seeking Ph.D. opportunities starting in Fall 2027."
 url: "https://wanyuxiang-code.github.io"
 baseurl: ""
 repository: "Wanyuxiang-code/Wanyuxiang-code.github.io"
@@ -14,8 +14,8 @@ author:
   name: "Yuxiang Wan"
   chinese_name: "万煜翔"
   avatar: "images/skydeck_crop.jpg"
-  bio: "Undergrad at ZJU-UIUC"
-  affiliation: "ZJU - UIUC Institute"
+  bio: "Senior Undergraduate in Computer Engineering"
+  affiliation: "UIUC and Zhejiang University"
   location: "Hangzhou, China"
   email: "ywan18@illinois.edu"
   github: "Wanyuxiang-code"
