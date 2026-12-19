@@ -133,6 +133,11 @@
   // Image Lightbox
   // ============================================================
   function openLightbox() {
+    const lightboxImage = document.getElementById('lightboxImage');
+    if (lightboxImage && lightboxImage.dataset.src) {
+      lightboxImage.src = lightboxImage.dataset.src;
+      delete lightboxImage.dataset.src;
+    }
     if (lightboxOverlay) {
       lightboxOverlay.classList.add('active');
       document.body.style.overflow = 'hidden';

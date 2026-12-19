@@ -1,8 +1,8 @@
 # 个人信息 - 修改这里的内容会自动更新网站
 name_en: "Yuxiang Wan"
 name_cn: "万煜翔"
-title: "Undergraduate @ ZJUI"
-affiliation: "Zhejiang University - UIUC Institute"
+title: "Undergrad at ZJU-UIUC"
+affiliation: "ZJU - UIUC Institute"
 last_updated: "2026-12-19"
 cv_url: "files/CV_Yuxiang.pdf"
 phd_notice: "I am seeking Ph.D. opportunities starting in Fall 2027."
@@ -11,7 +11,14 @@ contact_emails:
   - "yuxiang.23@intl.zju.edu.cn"
 
 # 头像图片路径
-avatar: "images/skydeck_crop.jpg"
+avatar: "images/web/avatar-320.webp"
+# 点击头像时才加载的大图
+avatar_large: "images/web/avatar-1200.webp"
+
+# 首屏名字下方的研究方向
+hero_research:
+  - "Efficient ML Systems for Agents"
+  - "Agentic Robotics"
 
 # 社交链接
 social:
@@ -41,4 +48,4 @@ research_interests:
   - title: "Efficient ML Systems for Agents"
     description: "Co-designing LLM inference algorithms and serving systems for efficient multi-step reasoning and action."
   - title: "Agentic Robotics"
-    description: "Enabling robots to plan, act safely, and recover from failures in long-horizon tasks under tight latency and physical constraints."
+    description: "Enabling robots to plan, act safely, and recover from failures in long-horizon tasks under tight latency and physical constraints, measured in scalable, verifiable interactive environments."

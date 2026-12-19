@@ -20,10 +20,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Source+Sans+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
   
   <!-- Font Awesome -->
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
-  <!-- Academicons -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+
+  <!-- Above-the-fold images: start downloading before the stylesheet is parsed -->
+  <link rel="preload" as="image" type="image/webp" href="images/web/hero-1920.webp" media="(min-width: 901px)">
+  <link rel="preload" as="image" type="image/webp" href="images/web/hero-960.webp" media="(max-width: 900px)">
+  <link rel="preload" as="image" type="image/webp" href="{{ site.data.profile.avatar }}" fetchpriority="high">
   
   <!-- Main Stylesheet -->
   <link rel="stylesheet" href="assets/css/main.css">
@@ -63,12 +66,17 @@
     <div class="hero-content">
       <div class="profile-card">
         <div class="profile-avatar" id="profileAvatar" title="Click to enlarge">
-          <img src="{{ site.data.profile.avatar }}" alt="{{ site.data.profile.name_en }}">
+          <img src="{{ site.data.profile.avatar }}" alt="{{ site.data.profile.name_en }}" width="150" height="150" fetchpriority="high" decoding="async">
         </div>
         <div class="profile-info">
           <h1 class="profile-name">{{ site.data.profile.name_en }} <span class="chinese-name">{{ site.data.profile.name_cn }}</span></h1>
           <p class="profile-title">{{ site.data.profile.title }}</p>
           <p class="profile-affiliation">{{ site.data.profile.affiliation }}</p>
+          {% if site.data.profile.hero_research %}
+          <p class="profile-research" aria-label="Research areas">
+            {% for area in site.data.profile.hero_research %}<span>{{ area }}</span>{% endfor %}
+          </p>
+          {% endif %}
           <div class="profile-links">
             {% for link in site.data.profile.social %}
             <a href="{{ link.url }}" {% if link.url contains 'http' %}target="_blank" rel="noopener"{% endif %} class="social-link" title="{{ link.name }}" aria-label="{{ link.name }}">
@@ -160,9 +168,9 @@
             {% if pub.image %}
             <a class="pub-left" href="{{ pub.image }}" target="_blank" rel="noopener"
                aria-label="View full-size figure for {{ pub.title | escape }} (opens in a new tab)">
-              <img class="intro-img" src="{{ pub.image }}" alt="{{ pub.image_alt | default: pub.title | escape }}"
+              <img class="intro-img" src="{{ pub.thumb | default: pub.image }}" alt="{{ pub.image_alt | default: pub.title | escape }}"
                    {% if pub.image_width and pub.image_height %}width="{{ pub.image_width }}" height="{{ pub.image_height }}"{% endif %}
-                   loading="lazy">
+                   loading="lazy" decoding="async">
             </a>
             {% endif %}
             <div class="pub-right">
@@ -323,7 +331,7 @@
               <span class="timeline-date">{{ edu.date }}</span>
               {% if edu.logo %}
               <div class="timeline-logo">
-                <img src="{{ edu.logo }}" alt="{{ edu.school }}">
+                <img src="{{ edu.logo }}" alt="{{ edu.school }}" loading="lazy" decoding="async">
               </div>
               {% endif %}
             </div>
@@ -360,7 +368,7 @@
               {% if item.images.size > 0 %}
               <div class="life-card-images">
                 {% for img in item.images %}
-                <img src="{{ img }}" alt="{{ item.title }}">
+                <img src="{{ img }}" alt="{{ item.title }}" width="480" height="320" loading="lazy" decoding="async">
                 {% endfor %}
               </div>
               {% endif %}
@@ -436,7 +444,7 @@
       <i class="fas fa-times"></i>
     </button>
     <div class="lightbox-content">
-      <img src="{{ site.data.profile.avatar }}" alt="{{ site.data.profile.name_en }}" id="lightboxImage">
+      <img src="data:," data-src="{{ site.data.profile.avatar_large | default: site.data.profile.avatar }}" alt="{{ site.data.profile.name_en }}" id="lightboxImage">
     </div>
   </div>
 

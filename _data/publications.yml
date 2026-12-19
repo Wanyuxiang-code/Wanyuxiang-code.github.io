@@ -4,6 +4,7 @@
   venue: "ICLR"
   year: "2027"
   image: "images/BRISK-DLM.png"
+  thumb: "images/web/BRISK-DLM-800.webp"
   image_width: 2172
   image_height: 724
   image_alt: "BRISK-DLM training and decoding with a prefix-conditioned corrector"
@@ -19,6 +20,7 @@
   venue: "Preprint"
   year: "2026"
   image: "images/RoboWild.jpg"
+  thumb: "images/web/RoboWild-800.webp"
   image_width: 2268
   image_height: 1115
   image_alt: "RoboWild scenes, robot tasks, agent workflow and model success rates"
@@ -41,6 +43,7 @@
   venue: "Preprint"
   year: "2025"
   image: "images/ContextG.png"
+  thumb: "images/web/ContextG-800.webp"
   image_width: 1375
   image_height: 377
   description: "ContextG models relationships among demonstrations and the query through a learnable graph, PageRank-based selection, and node/path/subgraph structural encoding."

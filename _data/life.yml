@@ -10,24 +10,24 @@ items:
     description: "I love capturing beautiful moments during my travels. Some of my favorite destinations include Boston, Chicago, and New York."
     icon: "fas fa-camera"
     images:
-      - "images/Boston_trail.jpg"
-      - "images/Chicago_day.jpg"
-      - "images/Newyork_night.jpg"
-      - "images/Boston_statue.jpg"
+      - "images/web/Boston_trail-480.webp"
+      - "images/web/Chicago_day-480.webp"
+      - "images/web/Newyork_night-480.webp"
+      - "images/web/Boston_statue-480.webp"
   
   - title: "Sports & Fitness"
     description: "I enjoy playing sports and staying active. Recently, I've been exploring tennis, gym workouts, and rowing — always eager to try new sports!"
     icon: "fas fa-dumbbell"
     images: 
-      - "images/boating.jpg"
-      - "images/tennis.png"
+      - "images/web/boating-480.webp"
+      - "images/web/tennis-480.webp"
   
   - title: "Cultural Exchange"
     description: "Served as team leader in the 2025 Zhejiang-Hong Kong-Macao College Exchange Program. Through this experience, I connected with students from universities across the three regions, gained broader perspectives on diverse cultures and academic life, and made lasting friendships."
     icon: "fas fa-users"
     images:
-      - "images/Macau.jpg"
-      - "images/HKgroup.jpg"
+      - "images/web/Macau-480.webp"
+      - "images/web/HKgroup-480.webp"
 
 # 添加更多生活内容，复制下面的模板：
 #  - title: "兴趣标题"
