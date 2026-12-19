@@ -45,6 +45,7 @@
           <li><a href="#news" class="nav-link">News</a></li>
           <li><a href="#publications" class="nav-link">Research Work</a></li>
           <li><a href="#experience" class="nav-link">Experience</a></li>
+          <li><a href="#teaching" class="nav-link">Teaching</a></li>
           <li><a href="#awards" class="nav-link">Awards</a></li>
           <li><a href="#projects" class="nav-link">Projects</a></li>
           <li><a href="#education" class="nav-link">Education</a></li>
@@ -205,30 +206,23 @@
       </div>
     </section>
 
-    <!-- 4. Experience Section -->
+    <!-- 4. Research Experience -->
     <section class="section section-alt" id="experience">
       <div class="container">
         <h2 class="section-title">
           <span class="title-icon">✦</span>
-          Experience
+          Research Experience
         </h2>
         <div class="timeline">
           {% for exp in site.data.experience %}
-          <article class="timeline-entry{% if exp.type == 'research' %} research-entry{% endif %}">
-            <div class="timeline-marker {% if exp.type == 'teaching' %}timeline-marker-teaching{% endif %}"></div>
+          <article class="timeline-entry research-entry">
+            <div class="timeline-marker"></div>
             <div class="timeline-meta">
               <span class="timeline-date">{{ exp.date }}</span>
-              {% if exp.type %}
-              <span class="timeline-type timeline-type-{{ exp.type }}">{{ exp.type | capitalize }}</span>
-              {% endif %}
             </div>
             <div class="timeline-content">
-              {% if exp.project %}
-              <h3>{{ exp.project }} <span class="research-topic">| {{ exp.topic }}</span></h3>
+              <h3>{{ exp.project }} <span class="research-topic">{{ exp.topic }}</span></h3>
               <p class="timeline-organization">{{ exp.organization }}</p>
-              {% else %}
-              <h3>{{ exp.organization }}</h3>
-              {% endif %}
               <p class="timeline-role">{{ exp.role }}</p>
               <p class="timeline-desc">{{ exp.description }}</p>
             </div>
@@ -238,7 +232,26 @@
       </div>
     </section>
 
-    <!-- 5. Awards Section -->
+    <!-- 5. Teaching Experience -->
+    <section class="section section-alt" id="teaching">
+      <div class="container">
+        <h2 class="section-title">
+          <span class="title-icon">✦</span>
+          Teaching Experience
+        </h2>
+        <ul class="teaching-list">
+          {% for course in site.data.teaching %}
+          <li>
+            <span class="timeline-date">{{ course.term | escape }}</span>
+            <span><strong>{{ course.code | escape }}</strong> — {{ course.title | escape }}</span>
+            <span class="teaching-role">{{ course.role | escape }}, {{ course.organization | escape }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+
+    <!-- 6. Awards Section -->
     <section class="section" id="awards">
       <div class="container">
         <h2 class="section-title">
@@ -248,7 +261,6 @@
         <ul class="awards-list">
           {% for award in site.data.awards %}
           <li class="award-item">
-            <span class="award-year">{{ award.year }}</span>
             <div class="award-content">
               <h3 class="award-title">{{ award.title }}</h3>
               <p class="award-org">{{ award.organization }}</p>
@@ -256,13 +268,14 @@
               <p class="award-desc">{{ award.description }}</p>
               {% endif %}
             </div>
+            <span class="award-year">{{ award.year }}</span>
           </li>
           {% endfor %}
         </ul>
       </div>
     </section>
 
-    <!-- 6. Projects Section -->
+    <!-- 7. Projects Section -->
     <section class="section section-alt" id="projects">
       <div class="container">
         <h2 class="section-title">
@@ -295,7 +308,7 @@
       </div>
     </section>
 
-    <!-- 7. Education Section -->
+    <!-- 8. Education Section -->
     <section class="section" id="education">
       <div class="container">
         <h2 class="section-title">
@@ -325,7 +338,7 @@
       </div>
     </section>
 
-    <!-- 8. Life Section -->
+    <!-- 9. Life Section -->
     <section class="section section-alt" id="life">
       <div class="container">
         <h2 class="section-title">
@@ -358,7 +371,7 @@
       </div>
     </section>
 
-    <!-- 9. Notepage Section -->
+    <!-- 10. Notepage Section -->
     <section class="section" id="notepage">
       <div class="container">
         <h2 class="section-title">

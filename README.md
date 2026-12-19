@@ -11,7 +11,8 @@
 | `_data/profile.yml` | 个人信息、头像、社交链接、关于我 |
 | `_data/news.yml` | 新闻动态 |
 | `_data/education.yml` | 教育经历 |
-| `_data/experience.yml` | 研究/工作经历 |
+| `_data/experience.yml` | 研究经历 |
+| `_data/teaching.yml` | 教学岗位、院校及课程 |
 | `_data/projects.yml` | 项目列表 |
 | `_data/publications.yml` | 论文发表 |
 | `_data/awards.yml` | 荣誉奖项 |

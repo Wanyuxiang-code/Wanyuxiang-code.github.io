@@ -1,6 +1,18 @@
 # 项目列表
 # 格式：title（标题）, description（描述）, icon（图标）, tags（标签列表）, link（链接，可选）
 
+- title: "GPT-2 Inference Kernel Optimization in CUDA"
+  description: >
+    For ECE 408 at UIUC, I profiled GPT-2 inference with NVIDIA Nsight and implemented
+    Tensor Core matrix multiplication and causal FlashAttention. I optimized decoding with
+    CUTLASS kernel fusion, a contiguous KV cache, and CUDA Graphs, then checked correctness
+    with unit tests and perplexity measurements.
+  icon: "fas fa-layer-group"
+  tags:
+    - "GPU Computing"
+    - "CUDA"
+    - "LLM Inference"
+
 - title: "A Unix-like Kernel for RISC-V"
   description: >
     In a three-person team for ECE 391 (Fall 2025), we built a kernel in C and RISC-V assembly.
@@ -11,14 +23,6 @@
     - "Operating Systems"
     - "C"
     - "RISC-V"
-
-- title: "Yuxiang's Notepage"
-  description: "A comprehensive notebook documenting my learning journey, valuable resources, and study notes."
-  icon: "fas fa-book-open"
-  tags:
-    - "Documentation"
-    - "Knowledge Base"
-  link: "https://yuxiangnote.netlify.app"
 
 # - title: "Financial NewsFeed"
 #   description: "A stock news AI analysis platform that automatically collects news and SEC filings, generates AI-powered summaries and daily research reports with sentiment analysis."

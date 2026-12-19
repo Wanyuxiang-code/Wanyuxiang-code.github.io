@@ -1,73 +1,36 @@
-# 学术经历 - 包括研究经历和助教经历，按时间倒序排列
-# 格式：date（时间段）, organization（机构）, role（职位）, type（类型：research/teaching）, description（描述）
+# 研究经历按项目起始时间倒序排列，教学经历见 teaching.yml。
 
-- date: "2026"
+- date: "2026–Present"
   project: "RoboWild"
   topic: "Embodied Agent Benchmarking"
   organization: "XLANG Lab, The University of Hong Kong"
   role: "Research Assistant, advised by Prof. Tao Yu"
-  type: "research"
   description: >
-    I co-designed scenes and tasks for RoboWild, prepared 3D assets in Blender, and configured
-    how objects move and collide in Isaac Sim. I also wrote evaluators to check whether a robot
-    had completed each task and cross-reviewed tasks in Isaac Lab to verify scoring and simulation stability.
+    I contributed across RoboWild’s full benchmark construction pipeline. I configured scene physics,
+    designed multistep tasks, and refined evaluators that check both the robot’s actions and the final
+    scene state. I replayed failed trajectories to distinguish model errors from simulation and scoring
+    defects. To scale data generation, I helped test agent-assisted methods for creating new scenes,
+    breaking tasks into milestones, and designing error-recovery scenarios.
 
-- date: "2025–2026"
+- date: "2026–Present"
   project: "BRISK-DLM"
   topic: "Efficient Diffusion LM Inference"
   organization: "University of Illinois Urbana-Champaign"
   role: "Undergraduate Researcher, advised by Prof. Fan Lai"
-  type: "research"
   description: >
-    BRISK-DLM addresses a bottleneck in parallel diffusion decoding: an early rejection can discard many proposed tokens.
-    I designed and trained lightweight prefix-conditioned corrector heads that rerank candidates using the selected prefix
-    and cached backbone representations, and fused their execution into the GPU decoding pipeline without extra backbone passes.
-    I also led most experiments and co-wrote the manuscript. Combined with risk–reward-weighted proposal training,
-    our method achieved a <strong>29.8% geometric-mean throughput gain</strong> over same-scale I-DLM at 32B
-    across 18 workload–concurrency settings.
+    To reduce early rejections in parallel decoding, I designed and trained lightweight
+    corrector heads that rerank candidates using the selected prefix and cached backbone representations.
+    I fused this step into the GPU decoder without extra backbone passes, led most experiments,
+    and co-wrote the paper. Across 18 workload–concurrency settings, 32B BRISK-DLM delivered
+    <strong>29.8% higher throughput</strong> than 32B I-DLM (geometric mean).
 
 - date: "2024–2025"
   project: "ContextG"
   topic: "Graph-Structured In-Context Learning"
   organization: "AI-Net Lab, Zhejiang University"
   role: "Undergraduate Researcher, advised by Prof. Yang Yang"
-  type: "research"
   description: >
-    ContextG explores how relationships among demonstrations and a query can improve in-context learning.
-    It builds a learnable graph over these examples and combines PageRank-based selection with hierarchical structural encoding.
-    I co-developed and refined the node, path, and subgraph encodings, conducted baseline comparisons, and co-wrote the manuscript.
+    I co-developed node, path, and subgraph encodings to model how examples relate to each
+    other and to the query. I ran baseline comparisons and co-wrote the paper.
     Across four datasets and two language models, ContextG improved mean accuracy by 2.74 percentage points
     over the strongest baseline in each setting.
-
-- date: "Spring 2025"
-  organization: "ZJUI"
-  role: "Teaching Assistant for ECE 220: Computer Systems & Programming with Prof. Bhowmik"
-  type: "teaching"
-  description: >
-    Supported weekly labs and office hours and  helped students prepare for and debug machine problems (MPs).
-    Designed exam questions and produced recorded pre-exam review sessions based on sample problems.
-    Improved course infrastructure by refactoring the UIUC autograder to increase grading efficiency and reduce student-facing errors.
-    Provided continuous academic support through in-person sessions and online platforms.
-
-- date: "Fall 2024"
-  organization: "ZJUI"
-  role: "Teaching Assistant for MATH 257: Linear Algebra with Prof. Xiangming Meng"
-  type: "teaching"
-  description: >
-    Facilitated weekly discussion sessions, reviewing core theoretical concepts and guiding students through structured problem solving.
-    Provided in-person academic mentoring to clarify abstract concepts, support homework, and help students develop effective study strategies.
-    Proactively organized review sessions and shared comprehensive course notes synthesizing lecture slides and textbook materials.
-
-# 添加 Teaching Assistant 经历示例：
-# - date: "Fall 2024"
-#   organization: "ZJUI"
-#   role: "Teaching Assistant"
-#   type: "teaching"
-#   description: "TA for ECE 220: Computer Systems & Programming"
-
-# 添加新的经历，复制下面的模板：
-# - date: "时间"
-#   organization: "机构名称"
-#   role: "职位"
-#   type: "research 或 teaching"
-#   description: "描述"
