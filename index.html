@@ -28,8 +28,8 @@
   <link rel="preload" as="image" type="image/webp" href="images/web/hero-960.webp" media="(max-width: 900px)">
   <link rel="preload" as="image" type="image/webp" href="{{ site.data.profile.avatar }}" fetchpriority="high">
   
-  <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="assets/css/main.css">
+  <!-- Main Stylesheet (cache-busted on each Jekyll build) -->
+  <link rel="stylesheet" href="assets/css/main.css?v={{ site.time | date: '%s' }}">
 </head>
 
 <body>
@@ -75,7 +75,7 @@
           <p class="profile-affiliation">{{ site.data.profile.affiliation }}</p>
           {% if site.data.profile.hero_research %}
           <p class="profile-research" aria-label="Research areas">
-            {% for area in site.data.profile.hero_research %}<span>{{ area }}</span>{% endfor %}
+            {% for area in site.data.profile.hero_research %}<span>{{ area }}</span>{% unless forloop.last %}<span class="research-sep" aria-hidden="true">·</span>{% endunless %}{% endfor %}
           </p>
           {% endif %}
           <div class="profile-links">
@@ -84,8 +84,7 @@
               <i class="{{ link.icon }}" aria-hidden="true"></i>
             </a>
             {% endfor %}
-            <a href="{{ site.data.profile.cv_url }}" target="_blank" rel="noopener" class="hero-cv-link" title="Curriculum Vitae" aria-label="Curriculum Vitae">
-              <i class="fas fa-file-lines" aria-hidden="true"></i>
+            <a href="{{ site.data.profile.cv_url }}" target="_blank" rel="noopener" class="social-link social-link-cv" title="Curriculum Vitae" aria-label="Curriculum Vitae">
               <span>CV</span>
             </a>
           </div>
@@ -113,7 +112,14 @@
             <div class="interest-grid">
               {% for interest in site.data.profile.research_interests %}
               <div class="interest-card">
-                <h4 class="interest-title">{{ interest.title }}</h4>
+                <div class="interest-card-head">
+                  {% if interest.icon %}
+                  <span class="interest-icon {% if interest.tone == 'secondary' %}interest-icon-secondary{% endif %}" aria-hidden="true">
+                    <i class="{{ interest.icon }}"></i>
+                  </span>
+                  {% endif %}
+                  <h4 class="interest-title">{{ interest.title }}</h4>
+                </div>
                 <p class="interest-desc">{{ interest.description }}</p>
               </div>
               {% endfor %}
@@ -448,6 +454,6 @@
   </div>
 
   <!-- Scripts -->
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/main.js?v={{ site.time | date: '%s' }}"></script>
 </body>
 </html>

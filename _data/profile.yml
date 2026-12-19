@@ -46,6 +46,10 @@ research_overview: >-
 
 research_interests:
   - title: "Efficient ML Systems for Agents"
+    icon: "fas fa-bolt"
+    tone: "accent"
     description: "Co-designing <strong>load-adaptive inference algorithms</strong> and <strong>serving systems</strong> that adapt compute and scheduling as workloads and hardware shift."
   - title: "Agentic Robotics"
+    icon: "fas fa-robot"
+    tone: "secondary"
     description: "Building <strong>scalable, verifiable interactive environments</strong> and <strong>execution-based evaluation</strong> so embodied agents can plan, act safely, and recover from failures."
